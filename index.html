@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#2a1f3d" />
     <meta name="description" content="A prototype campus game for first-year students. Walk the campus, meet people and light up the places you get to know." />
     <title>Light Up Campus</title>
-    <script type="module" crossorigin src="./assets/index-BksxqqZV.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-y0z5-36g.css">
+    <script type="module" crossorigin src="./assets/index-CdadJhYU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-FVvYCaRG.css">
   </head>
   <body>
     <noscript>This game needs JavaScript to run.</noscript>
@@ -22,9 +22,19 @@
     <script>
       {
         const box = document.getElementById('opening');
-        const stuck = (words) => {
+        // The build puts the words of the other languages here.
+        const languages = {"zu":{"tag":"zu-ZA","Opening campus…":"Ikhampasi iyavuleka…","Still opening. The connection may be weak.":"Isavuleka. Kungenzeka ukuthi uxhumo lubuthakathaka.","The connection dropped. Your points are safe.":"Uxhumo lunqamukile. Amaphuzu akho aphephile.","Try again":"Zama futhi"},"st":{"tag":"st-ZA","Opening campus…":"Khamphase e a buleha…","Still opening. The connection may be weak.":"E sa ntse e buleha. Mohlomong kgokelo e a fokola.","The connection dropped. Your points are safe.":"Kgokelo e kgaohile. Dintlha tsa hao di bolokehile.","Try again":"Leka hape"}};
+        let words;
+        try {
+          words = languages[JSON.parse(localStorage.getItem('wits-campus-game')).settings.language];
+        } catch {}
+        const say = (part, text) => (part.textContent = words?.[text] ?? text);
+        if (words) document.documentElement.lang = words.tag;
+        say(box.firstElementChild, 'Opening campus…');
+        say(box.lastElementChild, 'Try again');
+        const stuck = (text) => {
           if (!box.isConnected) return;
-          box.firstElementChild.textContent = words;
+          say(box.firstElementChild, text);
           box.lastElementChild.hidden = false;
         };
         addEventListener('error', (e) => e.target instanceof HTMLScriptElement && stuck('The connection dropped. Your points are safe.'), true);

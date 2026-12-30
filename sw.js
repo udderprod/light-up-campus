@@ -1,5 +1,5 @@
-const CACHE = 'campus-6a20611eaf31';
-const FILES = ["./","./assets/atkinson-hyperlegible-next-latin-wght-normal-C_xdwKcO.woff2","./assets/index-BksxqqZV.js","./assets/index-y0z5-36g.css","./assets/jersey-15-latin-400-normal-aNWaXnCO.woff2"];
+const CACHE = 'campus-6fc7c3b0a8fc';
+const FILES = ["./","./assets/atkinson-hyperlegible-next-latin-wght-normal-C_xdwKcO.woff2","./assets/index-CdadJhYU.js","./assets/index-FVvYCaRG.css","./assets/jersey-15-latin-400-normal-aNWaXnCO.woff2","./assets/st-DxN31emS.js","./assets/zu-BcQzfSW4.js"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('campus-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

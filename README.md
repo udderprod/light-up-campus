@@ -4,6 +4,8 @@ A game about finding your way around the Wits Braamfontein campus, for first-yea
 
 **[Play the game](https://udderprod.github.io/light-up-campus/)** on a phone or a computer. It is free, and you need no account. After it has opened once, it also plays with no connection.
 
+You can play in English, isiZulu or Sesotho, and change the language at any time. The isiZulu and Sesotho are a first draft by an AI. People who speak them at home still have to check them.
+
 It is a prototype, and not an official Wits service. It was made with the help of AI. The facts come from Wits pages, and are still being checked on campus.
 
 ## Your privacy
